@@ -1,26 +1,28 @@
 import { z } from 'zod';
 
 export const loginSchema = z.object({
-  email: z.string().email('ایمیل معتبر وارد کنید'),
-  password: z.string().min(6, 'رمز عبور حداقل ۶ کاراکتر است'),
+  email: z.string().email('Enter a valid email'),
+  password: z
+    .string()
+    .min(6, 'The password must be at least 6 characters long'),
 });
 
 export const registerSchema = z
   .object({
-    name: z.string().min(2, 'نام کامل را وارد کنید'),
-    email: z.string().email('ایمیل معتبر وارد کنید'),
+    name: z.string().min(2, 'Enter full name'),
+    email: z.string().email('Enter a valid email'),
     password: z
       .string()
-      .min(8, 'رمز عبور حداقل ۸ کاراکتر است')
-      .regex(/[A-Z]/, 'حداقل یک حرف بزرگ')
-      .regex(/[0-9]/, 'حداقل یک عدد'),
+      .min(8, 'The password is at least 8 characters long')
+      .regex(/[A-Z]/, 'At least one uppercase letter')
+      .regex(/[0-9]/, 'At least one'),
     confirmPassword: z.string(),
     agree: z.literal(true, {
-      errorMap: () => ({ message: 'پذیرش قوانین الزامی است' }),
+      errorMap: () => ({ message: 'Acceptance of the rules is mandatory.' }),
     }),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'رمز عبور و تکرار آن یکسان نیست',
+    message: 'The password and its confirmation do not match',
     path: ['confirmPassword'],
   });
 

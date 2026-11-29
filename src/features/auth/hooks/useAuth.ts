@@ -22,7 +22,7 @@ export function useLogin() {
     mutationFn: (input: LoginInput) => authApi.login(input),
     onSuccess: ({ user }) => {
       qc.setQueryData(['auth', 'me'], user);
-      toast.success(`خوش آمدی ${user.name}!`);
+      toast.success(`Welcome ${user.name}!`);
       router.push('/');
       router.refresh();
     },
@@ -38,7 +38,7 @@ export function useRegister() {
     mutationFn: (input: RegisterInput) => authApi.register(input),
     onSuccess: ({ user }) => {
       qc.setQueryData(['auth', 'me'], user);
-      toast.success('حساب ساخته شد!');
+      toast.success('Account created!');
       router.push('/');
       router.refresh();
     },
@@ -55,7 +55,7 @@ export function useLogout() {
     onSuccess: () => {
       qc.setQueryData(['auth', 'me'], null);
       qc.clear();
-      toast.success('خارج شدید');
+      toast.success('You have logouted');
       router.push('/login');
       router.refresh();
     },

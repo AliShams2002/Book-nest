@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { authCookie } from '@/lib/jwt';
+import { authCookie } from '@/shared/lib/jwt';
 
 export async function POST() {
-  cookies().delete(authCookie.name);
+  const cookieStore = await cookies();
+  cookieStore.delete(authCookie.name);
   return NextResponse.json({ success: true });
 }

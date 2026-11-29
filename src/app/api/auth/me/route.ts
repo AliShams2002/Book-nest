@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { verifyToken, authCookie } from '@/lib/jwt';
-import { users } from '@/lib/db';
+import { authCookie, verifyToken } from '@/shared/lib/jwt';
+import { users } from '@/shared/lib/db';
 
 export async function GET() {
-  const token = cookies().get(authCookie.name)?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get(authCookie.name)?.value;
+
   if (!token) return NextResponse.json(null, { status: 401 });
 
   const payload = await verifyToken(token);

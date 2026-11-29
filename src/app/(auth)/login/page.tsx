@@ -1,4 +1,5 @@
-import Auth from '@/app/(shop)/page';
+import Auth from "@/features/auth/components/Auth";
+
 
 const Page = () => {
   return <Auth />;

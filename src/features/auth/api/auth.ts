@@ -3,7 +3,7 @@ import type { AuthUser } from '../types';
 
 async function handle(res: Response) {
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'خطای ناشناخته');
+  if (!res.ok) throw new Error(data.error || 'Unknown error');
   return data;
 }
 

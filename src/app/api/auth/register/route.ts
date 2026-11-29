@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { cookies } from 'next/headers';
 import { registerSchema } from '@/features/auth/schemas/auth.schema';
-import { users } from '@/lib/db';
-import { signToken, authCookie } from '@/lib/jwt';
+import { users } from '@/shared/lib/db';
+import { authCookie, signToken } from '@/shared/lib/jwt';
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
 
     if (!parsed.success) {
       return NextResponse.json(
-        { error: 'اطلاعات نامعتبر', details: parsed.error.flatten() },
+        { error: 'Invalid information', details: parsed.error.flatten() },
         { status: 400 }
       );
     }
@@ -21,7 +21,10 @@ export async function POST(req: NextRequest) {
 
     // Check duplicate
     if (users.some((u) => u.email === email)) {
-      return NextResponse.json({ error: 'این ایمیل قبلاً ثبت شده' }, { status: 409 });
+      return NextResponse.json(
+        { error: 'This email is already registered' },
+        { status: 409 }
+      );
     }
 
     // Hash password
@@ -44,13 +47,21 @@ export async function POST(req: NextRequest) {
       role: newUser.role,
     });
 
-    cookies().set(authCookie.name, token, authCookie.options);
+    const cookieStore = await cookies();
+    cookieStore.set(authCookie.name, token, authCookie.options);
 
     return NextResponse.json(
-      { user: { id: newUser.id, name: newUser.name, email: newUser.email, role: newUser.role } },
+      {
+        user: {
+          id: newUser.id,
+          name: newUser.name,
+          email: newUser.email,
+          role: newUser.role,
+        },
+      },
       { status: 201 }
     );
   } catch {
-    return NextResponse.json({ error: 'خطای سرور' }, { status: 500 });
+    return NextResponse.json({ error: 'Server Error' }, { status: 500 });
   }
 }
