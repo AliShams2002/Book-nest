@@ -18,7 +18,7 @@ export const registerSchema = z
       .regex(/[0-9]/, 'At least one'),
     confirmPassword: z.string(),
     agree: z.literal(true, {
-      errorMap: () => ({ message: 'Acceptance of the rules is mandatory.' }),
+      error: 'Acceptance of the rules is mandatory.',
     }),
   })
   .refine((data) => data.password === data.confirmPassword, {

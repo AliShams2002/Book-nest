@@ -12,7 +12,7 @@ import {
 import Link from 'next/link';
 import { useLogout } from '@/features/auth/hooks/useAuth';
 
-type UserInfo = {
+export type UserInfo = {
   id: string;
   name: string;
   email: string;
@@ -22,7 +22,7 @@ type UserInfo = {
 type HeaderProps = {
   dark: boolean;
   toggleDark: () => void;
-  userData: UserInfo | null;
+  userData: UserInfo | null | undefined;
 };
 
 const Header = ({ dark, toggleDark, userData = null }: HeaderProps) => {

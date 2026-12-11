@@ -4,6 +4,7 @@ import BookGrid from '@/features/books/components/BookGrid';
 import SectionHeader from '@/features/books/components/SectionHeader';
 import { useBooks } from '@/features/books/hooks/useBooks';
 import { categories } from '@/shared/lib/bookdb';
+import { Book } from '@/shared/lib/types';
 
 function Hero() {
   return (
@@ -96,11 +97,10 @@ function Hero() {
   );
 }
 
-function BestSellers({ data }) {
-  const bestsellers = data.items.filter((b) => b.bestseller).slice(0, 6);
-  console.log('Bestsellers:', data.items);
+function BestSellers({ books }: { books: { items: Book[] } | null }) {
+  const bestsellers = books?.items.filter((b) => b.bestseller).slice(0, 6);
   console.log('Bestsellers:', bestsellers);
-  if (bestsellers.length === 0)
+  if (bestsellers?.length === 0)
     return (
       <p className="text-center text-slate-500 dark:text-slate-400">
         No bestsellers available.
@@ -112,13 +112,13 @@ function BestSellers({ data }) {
         title="Bestsellers"
         subtitle="The books everyone is talking about"
       />
-      <BookGrid data={bestsellers} />
+      <BookGrid data={bestsellers ?? []} />
     </section>
   );
 }
 
-function NewReleases({ data }) {
-  const newBooks = [...data.items].reverse().slice(0, 6);
+function NewReleases({ books }: { books: { items: Book[] } | null }) {
+  const newBooks = books?.items ? [...books.items].reverse().slice(0, 6) : [];
 
   if (newBooks.length === 0)
     return (
@@ -174,7 +174,7 @@ function Categories() {
 
 export default function Home() {
   const { data, status } = useBooks();
-
+  console.log('Books data:', data);
   if (status === 'pending') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white dark:bg-slate-900 transition-colors duration-300">
@@ -182,12 +182,13 @@ export default function Home() {
       </div>
     );
   }
+
   return (
     <div className="min-h-screen bg-white dark:bg-slate-900 transition-colors duration-300">
       <main>
         <Hero />
-        <BestSellers data={data} />
-        <NewReleases data={data} />
+        <BestSellers books={data ?? null} />
+        <NewReleases books={data ?? null} />
         <Categories />
       </main>
     </div>
