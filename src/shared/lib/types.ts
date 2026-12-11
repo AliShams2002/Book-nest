@@ -24,4 +24,5 @@ export type Book = {
   reviews: number;
   stock: number;
   description: string;
+  bestseller?: boolean;
 };

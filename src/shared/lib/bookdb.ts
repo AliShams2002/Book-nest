@@ -1,8 +1,9 @@
+import { countBooksByCategory } from './categoryStats';
 import type { Book } from './types';
 
 export const books: Book[] = [
   {
-    id: 'book-001',
+    id: '001',
     image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600',
     title: 'The Alchemist',
     author: 'Paulo Coelho',
@@ -18,9 +19,10 @@ export const books: Book[] = [
     stock: 35,
     description:
       'A young shepherd travels across the desert in search of treasure and discovers the importance of following his dreams.',
+    bestseller: true,
   },
   {
-    id: 'book-002',
+    id: '002',
     image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600',
     title: 'Atomic Habits',
     author: 'James Clear',
@@ -38,7 +40,7 @@ export const books: Book[] = [
       'An easy and practical guide to building good habits, breaking bad ones, and making small changes that lead to remarkable results.',
   },
   {
-    id: 'book-003',
+    id: '003',
     image: 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=600',
     title: 'Sapiens',
     author: 'Yuval Noah Harari',
@@ -54,9 +56,10 @@ export const books: Book[] = [
     stock: 28,
     description:
       'A fascinating exploration of the history of humankind, from the earliest humans to the modern technological age.',
+    bestseller: true,
   },
   {
-    id: 'book-004',
+    id: '004',
     image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600',
     title: 'Meditations',
     author: 'Marcus Aurelius',
@@ -71,9 +74,10 @@ export const books: Book[] = [
     stock: 19,
     description:
       'A collection of personal reflections on wisdom, self-discipline, resilience, and the principles of Stoic philosophy.',
+    bestseller: true,
   },
   {
-    id: 'book-005',
+    id: '005',
     image: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=600',
     title: 'The Little Prince',
     author: 'Antoine de Saint-Exupery',
@@ -91,7 +95,7 @@ export const books: Book[] = [
       'A poetic and imaginative story about a young prince who travels between planets and learns valuable lessons about love and friendship.',
   },
   {
-    id: 'book-006',
+    id: '006',
     image: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=600',
     title: 'A Brief History of Time',
     author: 'Stephen Hawking',
@@ -106,9 +110,10 @@ export const books: Book[] = [
     stock: 23,
     description:
       'A remarkable introduction to cosmology, exploring black holes, the Big Bang, time, and the fundamental nature of the universe.',
+    bestseller: true,
   },
   {
-    id: 'book-007',
+    id: '007',
     image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600',
     title: 'The Sun and Her Flowers',
     author: 'Rupi Kaur',
@@ -124,9 +129,10 @@ export const books: Book[] = [
     stock: 31,
     description:
       'A collection of poetry divided into five stages of growth, exploring love, loss, healing, self-discovery, and personal transformation.',
+    bestseller: true,
   },
   {
-    id: 'book-008',
+    id: '008',
     image: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=600',
     title: 'Steve Jobs',
     author: 'Walter Isaacson',
@@ -143,7 +149,7 @@ export const books: Book[] = [
       'An in-depth biography of Steve Jobs, exploring his creativity, leadership, personal life, and revolutionary impact on technology.',
   },
   {
-    id: 'book-009',
+    id: '009',
     image: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=600',
     title: 'Pride and Prejudice',
     author: 'Jane Austen',
@@ -159,9 +165,10 @@ export const books: Book[] = [
     stock: 26,
     description:
       'A classic novel about love, social expectations, family relationships, and the misunderstandings between Elizabeth Bennet and Mr. Darcy.',
+    bestseller: true,
   },
   {
-    id: 'book-010',
+    id: '010',
     image: 'https://images.unsplash.com/photo-1511108690759-009324a90311?w=600',
     title: 'Thinking, Fast and Slow',
     author: 'Daniel Kahneman',
@@ -176,9 +183,10 @@ export const books: Book[] = [
     stock: 21,
     description:
       'A groundbreaking exploration of the two systems that drive human thought and influence our decisions and judgments.',
+    bestseller: true,
   },
   {
-    id: 'book-011',
+    id: '011',
     image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600',
     title: 'The Book Thief',
     author: 'Markus Zusak',
@@ -193,9 +201,10 @@ export const books: Book[] = [
     stock: 14,
     description:
       'Set in Nazi Germany, this emotional story follows a young girl who discovers the power of words and books during wartime.',
+    bestseller: true,
   },
   {
-    id: 'book-012',
+    id: '012',
     image: 'https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=600',
     title: 'The Republic',
     author: 'Plato',
@@ -212,7 +221,7 @@ export const books: Book[] = [
       'A foundational philosophical work examining justice, political systems, education, morality, and the ideal structure of society.',
   },
   {
-    id: 'book-013',
+    id: '013',
     image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600',
     title: 'Harry Potter and the Sorcerer’s Stone',
     author: 'J.K. Rowling',
@@ -230,7 +239,7 @@ export const books: Book[] = [
       'A young boy discovers that he is a wizard and begins an extraordinary adventure at Hogwarts School of Witchcraft and Wizardry.',
   },
   {
-    id: 'book-014',
+    id: '014',
     image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600',
     title: 'The Selfish Gene',
     author: 'Richard Dawkins',
@@ -247,7 +256,7 @@ export const books: Book[] = [
       'An influential scientific book explaining evolution from the perspective of genes and exploring the mechanisms of natural selection.',
   },
   {
-    id: 'book-015',
+    id: '015',
     image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600',
     title: 'Milk and Honey',
     author: 'Rupi Kaur',
@@ -264,7 +273,7 @@ export const books: Book[] = [
       'A collection of poetry and illustrations exploring survival, love, heartbreak, trauma, and healing.',
   },
   {
-    id: 'book-016',
+    id: '016',
     image: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=600',
     title: 'Long Walk to Freedom',
     author: 'Nelson Mandela',
@@ -282,7 +291,7 @@ export const books: Book[] = [
       'Nelson Mandela shares his remarkable life story, from his childhood to his struggle against apartheid and his journey to freedom.',
   },
   {
-    id: 'book-017',
+    id: '017',
     image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600',
     title: '1984',
     author: 'George Orwell',
@@ -300,7 +309,7 @@ export const books: Book[] = [
       'A dystopian novel depicting a totalitarian society where surveillance, propaganda, and manipulation control every aspect of human life.',
   },
   {
-    id: 'book-018',
+    id: '018',
     image: 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=600',
     title: 'Man’s Search for Meaning',
     author: 'Viktor E. Frankl',
@@ -315,9 +324,10 @@ export const books: Book[] = [
     stock: 29,
     description:
       'A powerful reflection on finding purpose and meaning in life, based on the author’s experiences in Nazi concentration camps.',
+    bestseller: true,
   },
   {
-    id: 'book-019',
+    id: '019',
     image: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=600',
     title: 'The Art of War',
     author: 'Sun Tzu',
@@ -332,9 +342,10 @@ export const books: Book[] = [
     stock: 44,
     description:
       'An ancient Chinese military treatise offering strategic insights into leadership, planning, competition, and conflict resolution.',
+    bestseller: true,
   },
   {
-    id: 'book-020',
+    id: '020',
     image: 'https://images.unsplash.com/photo-1511108690759-009324a90311?w=600',
     title: 'The Diary of a Young Girl',
     author: 'Anne Frank',
@@ -350,35 +361,75 @@ export const books: Book[] = [
     stock: 20,
     description:
       'The moving diary of Anne Frank, documenting her thoughts, fears, hopes, and daily life while hiding during World War II.',
+    bestseller: true,
   },
 ];
 
 // Mock categories derived from books.
 export const categories = [
-  'Roman',
-  'Psychology',
-  'Historical',
-  'Philosophy',
-  'Children',
-  'Scientific',
-  'Poetry',
-  'Biography',
+  {
+    name: 'Roman',
+    icon: '📚',
+    count: countBooksByCategory({ books, category: 'Roman' }),
+    color: 'from-emerald-500 to-teal-500',
+  },
+  {
+    name: 'Psychology',
+    icon: '🧠',
+    count: countBooksByCategory({ books, category: 'Psychology' }),
+    color: 'from-teal-500 to-cyan-500',
+  },
+  {
+    name: 'Historical',
+    icon: '🏛️',
+    count: countBooksByCategory({ books, category: 'Historical' }),
+    color: 'from-amber-500 to-orange-500',
+  },
+  {
+    name: 'Philosophy',
+    icon: '💭',
+    count: countBooksByCategory({ books, category: 'Philosophy' }),
+    color: 'from-violet-500 to-purple-500',
+  },
+  {
+    name: 'Children',
+    icon: '🧸',
+    count: countBooksByCategory({ books, category: 'Children' }),
+    color: 'from-pink-500 to-rose-500',
+  },
+  {
+    name: 'Scientific',
+    icon: '🔬',
+    count: countBooksByCategory({ books, category: 'Scientific' }),
+    color: 'from-blue-500 to-indigo-500',
+  },
+  {
+    name: 'Poetry',
+    icon: '✒️',
+    count: countBooksByCategory({ books, category: 'Poetry' }),
+    color: 'from-fuchsia-500 to-pink-500',
+  },
+  {
+    name: 'Biography',
+    icon: '👤',
+    count: countBooksByCategory({ books, category: 'Biography' }),
+    color: 'from-lime-500 to-green-500',
+  },
 ] as const;
-
 
 export const users = [
   {
     id: '1',
     name: 'Admin',
     email: 'admin@booknest.com',
-    passwordHash: '$2a$10$rQ8Y9L...', 
+    passwordHash: '$2a$10$rQ8Y9L...',
     role: 'admin' as const,
   },
   {
     id: '2',
     name: 'Test User',
     email: 'user@booknest.com',
-    passwordHash: '$2a$10$rQ8Y9L...', 
+    passwordHash: '$2a$10$rQ8Y9L...',
     role: 'user' as const,
   },
 ];
