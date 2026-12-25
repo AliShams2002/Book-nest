@@ -1,26 +1,9 @@
 import { Book } from '@/shared/lib/types';
-
-export type BooksQuery = {
-  category?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  search?: string;
-  sort?: 'newest' | 'cheapest' | 'expensive' | 'popular' | 'rating';
-  page?: number;
-  limit?: number;
-};
-
-export type BooksResponse = {
-  items: Book[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-};
+import type { BooksQuery, BooksResponse } from '../types';
 
 async function handle<T>(res: Response): Promise<T> {
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'خطای ناشناخته');
+  if (!res.ok) throw new Error(data.error || 'Something went wrong');
   return data as T;
 }
 

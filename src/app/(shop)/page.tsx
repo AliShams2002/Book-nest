@@ -99,7 +99,7 @@ function Hero() {
 
 function BestSellers({ books }: { books: { items: Book[] } | null }) {
   const bestsellers = books?.items.filter((b) => b.bestseller).slice(0, 6);
-  console.log('Bestsellers:', bestsellers);
+
   if (bestsellers?.length === 0)
     return (
       <p className="text-center text-slate-500 dark:text-slate-400">
@@ -174,7 +174,7 @@ function Categories() {
 
 export default function Home() {
   const { data, status } = useBooks();
-  console.log('Books data:', data);
+
   if (status === 'pending') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white dark:bg-slate-900 transition-colors duration-300">

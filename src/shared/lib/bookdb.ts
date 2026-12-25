@@ -441,6 +441,8 @@ export function getBooks({
   maxPrice,
   search,
   sort,
+  inStock,
+  onSale,
   page = 1,
   limit = 8,
 }: {
@@ -449,6 +451,8 @@ export function getBooks({
   maxPrice?: number;
   search?: string;
   sort?: 'newest' | 'cheapest' | 'expensive' | 'popular' | 'rating';
+  inStock?: boolean;
+  onSale?: boolean;
   page?: number;
   limit?: number;
 } = {}) {
@@ -459,6 +463,8 @@ export function getBooks({
     filtered = filtered.filter((b) => b.price >= minPrice);
   if (maxPrice !== undefined)
     filtered = filtered.filter((b) => b.price <= maxPrice);
+  if (inStock) filtered = filtered.filter((b) => b.stock > 0);
+  if (onSale) filtered = filtered.filter((b) => !!b.originalPrice);
   if (search) {
     const q = search.toLowerCase();
     filtered = filtered.filter(

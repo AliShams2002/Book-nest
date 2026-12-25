@@ -1,22 +1,22 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import * as booksApi from '../api/books';
-import type { BooksQuery } from '../api/books';
+import { getBooks, getBook } from '../api/books';
+import type { BooksQuery } from '../types';
 
-export function useBooks(query: BooksQuery = {}) {
+export function useBooks(query: BooksQuery) {
   return useQuery({
     queryKey: ['books', query],
-    queryFn: () => booksApi.getBooks(query),
-    staleTime: 60 * 1000, // 1 min
+    queryFn: () => getBooks(query),
+    staleTime: 60 * 1000,
   });
 }
 
 export function useBook(id: string) {
   return useQuery({
     queryKey: ['books', id],
-    queryFn: () => booksApi.getBook(id),
+    queryFn: () => getBook(id),
     enabled: !!id,
-    staleTime: 5 * 60 * 1000, // 5 min
+    staleTime: 5 * 60 * 1000,
   });
 }
