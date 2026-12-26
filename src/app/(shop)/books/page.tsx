@@ -10,6 +10,7 @@ import { EmptyState } from '@/features/books/components/EmptyState';
 import { Pagination } from '@/features/books/components/Pagination';
 import { useState } from 'react';
 import BookCard from '@/features/books/components/BookCard';
+import Link from 'next/link';
 
 function BooksContent() {
   const { filters, setFilters, clearFilters, activeCount } = useBooksFilters();
@@ -33,12 +34,12 @@ function BooksContent() {
       <div className="bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-slate-900 dark:to-slate-800 border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <nav className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-3">
-            <a
-              href="/"
+            <Link
               className="hover:text-emerald-600 dark:hover:text-emerald-400"
+              href="/"
             >
               Home
-            </a>
+            </Link>
             <span>/</span>
             <span className="text-slate-900 dark:text-white font-medium">
               Books

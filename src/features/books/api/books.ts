@@ -23,3 +23,8 @@ export async function getBook(id: string): Promise<Book> {
   const res = await fetch(`/api/books/${id}`);
   return handle<Book>(res);
 }
+
+export async function getRelatedBooks(id: string, limit = 4): Promise<Book[]> {
+  const res = await fetch(`/api/books/${id}/related?limit=${limit}`);
+  return handle<Book[]>(res);
+}

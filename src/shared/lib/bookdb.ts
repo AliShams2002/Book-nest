@@ -3,8 +3,8 @@ import type { Book } from './types';
 
 export const books: Book[] = [
   {
-    id: '001',
-    image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600',
+    id: '1',
+    image: 'http://localhost:3000/photo-1544947950-fa07a98d237f?w=600',
     title: 'The Alchemist',
     author: 'Paulo Coelho',
     publisher: 'HarperOne',
@@ -22,7 +22,7 @@ export const books: Book[] = [
     bestseller: true,
   },
   {
-    id: '002',
+    id: '2',
     image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600',
     title: 'Atomic Habits',
     author: 'James Clear',
@@ -40,7 +40,7 @@ export const books: Book[] = [
       'An easy and practical guide to building good habits, breaking bad ones, and making small changes that lead to remarkable results.',
   },
   {
-    id: '003',
+    id: '3',
     image: 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=600',
     title: 'Sapiens',
     author: 'Yuval Noah Harari',
@@ -59,7 +59,7 @@ export const books: Book[] = [
     bestseller: true,
   },
   {
-    id: '004',
+    id: '4',
     image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600',
     title: 'Meditations',
     author: 'Marcus Aurelius',

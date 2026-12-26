@@ -36,3 +36,20 @@ export const PRICE_LIMITS = {
   MAX: 15_00,
   STEP: 1,
 } as const;
+
+
+export type Review = {
+  id: number;
+  name: string;
+  avatar: string;
+  date: string;
+  rating: number;
+  title: string;
+  text: string;
+  verified: boolean;
+};
+
+export type RatingDistribution = {
+  stars: number;
+  count: number;
+};
